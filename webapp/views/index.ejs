@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+
+  <p class="lead">
+    This application links three open datasets — <strong>US LNG exports</strong> (EIA),
+    <strong>gas &amp; oil prices</strong> (World Bank), and national
+    <strong>production &amp; consumption</strong> (Energy Institute) — to answer questions
+    that require joining across sources, not just sorting one spreadsheet.
+  </p>
+
+  <h2>Research questions</h2>
+  <ul class="cards">
+    <% questions.forEach(function (qq) { %>
+      <li>
+        <a href="<%= qq.id %>">
+          <strong><%= qq.title %></strong>
+          <span><%= qq.desc %></span>
+        </a>
+      </li>
+    <% }); %>
+  </ul>
+
+<%- include('partials/footer') %>

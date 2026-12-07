@@ -1,0 +1,7 @@
+benchmark_id,name,commodity,unit,region,notes
+HH,"Natural gas, US (Henry Hub)",gas,$/mmbtu,US,World Bank Pink Sheet
+EU,"Natural gas, Europe",gas,$/mmbtu,Europe,World Bank Pink Sheet
+JPLNG,"Liquefied natural gas, Japan (cif)",gas,$/mmbtu,Asia,World Bank Pink Sheet
+BRENT,"Crude oil, Brent",oil,$/bbl,Europe,World Bank Pink Sheet
+WTI,"Crude oil, WTI",oil,$/bbl,US,World Bank Pink Sheet
+DUBAI,"Crude oil, Dubai",oil,$/bbl,Asia,World Bank Pink Sheet

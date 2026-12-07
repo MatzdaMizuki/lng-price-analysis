@@ -1,0 +1,5 @@
+jupyter
+ipykernel
+pandas
+sqlalchemy
+pymysql

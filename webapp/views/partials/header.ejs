@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= title %> · Natural Gas &amp; LNG</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header>
+    <h1><a href=".">Natural&nbsp;Gas &amp; LNG — trade, prices &amp; balances</a></h1>
+    <nav aria-label="Research questions">
+      <ul>
+        <% questions.forEach(function (qq) { %>
+          <li>
+            <a href="<%= qq.id %>"<%= (typeof active !== 'undefined' && active === qq.id) ? ' aria-current="page"' : '' %>>
+              <%= qq.id.toUpperCase() %>
+            </a>
+          </li>
+        <% }); %>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">

@@ -1,0 +1,14 @@
+{
+  "name": "lng-webapp",
+  "version": "1.0.0",
+  "description": "CM3010 midterm — Natural gas / LNG trade, prices and balances web app",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.19.2",
+    "mysql2": "^3.11.0"
+  }
+}

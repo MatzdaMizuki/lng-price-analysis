@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+  <h2><%= title %></h2>
+  <p class="desc"><%= description %></p>
+
+  <% if (filter) { %>
+    <form method="get" class="filter" role="search">
+      <label for="<%= filter.name %>"><%= filter.label %>:</label>
+      <select id="<%= filter.name %>" name="<%= filter.name %>">
+        <option value="">All</option>
+        <% filter.options.forEach(function (opt) { %>
+          <option value="<%= opt %>"<%= String(opt) === String(filter.selected) ? ' selected' : '' %>><%= opt %></option>
+        <% }); %>
+      </select>
+      <button type="submit">Apply</button>
+    </form>
+  <% } %>
+
+  <% if (rows.length === 0) { %>
+    <p role="status">No rows returned for this query.</p>
+  <% } else { %>
+    <% if (typeof chart !== 'undefined' && chart) {
+         var charts = Array.isArray(chart) ? chart : [{ svg: chart, label: null }]; %>
+      <div class="chart-row">
+        <% charts.forEach(function (ch) { %>
+          <figure class="chart">
+            <%- ch.svg %>
+            <figcaption><%= ch.label || 'Figure — a visual answer to this question. The full numbers are in the table below.' %></figcaption>
+          </figure>
+        <% }); %>
+      </div>
+    <% } %>
+    <table>
+      <caption><%= rows.length %> row<%= rows.length === 1 ? '' : 's' %></caption>
+      <thead>
+        <tr>
+          <% columns.forEach(function (col) { %><th scope="col"><%= col.label %></th><% }); %>
+        </tr>
+      </thead>
+      <tbody>
+        <% rows.forEach(function (r) { %>
+          <tr>
+            <% columns.forEach(function (col) { %><td><%= r[col.key] === null ? '—' : r[col.key] %></td><% }); %>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  <% } %>
+
+<%- include('partials/footer') %>
